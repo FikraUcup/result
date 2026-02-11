@@ -1,0 +1,37 @@
+body {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background-color: lightcoral;
+}
+
+#game-board {
+    width: 800px;
+    height: 800px;
+    margin: 0 auto;
+
+    background-color: lightblue;
+
+    display: grid;
+    grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+}
+
+.game-cell {
+    border: 2px solid skyblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+}
+
+.winning-game-cell {
+    color: lightblue;
+    background-color: rgb(149, 21, 209);
+}
+
+.game-restart-button {
+    margin-top: 10px;
+    border: 2px solid skyblue;
+    background-color: lightblue;
+    color: white;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .slider {
+            background: url(image.webp);
+            position: absolute;
+            height: 370px;
+            cursor: ns-resize;
+            z-index: 100;
+            width: 1100px;
+            writing-mode: sideways-lr;
+        }
+
+        .slider::-webkit-slider-thumb {
+            width: 20px;
+            -webkit-appearance: none;
+            height: 20px;
+            background-color: white;
+        }
+        #grayscale {
+            position: absolute;
+            overflow: hidden;
+            width: 600px;
+            height: 185px;
+            border-bottom: 2px solid white;
+            
+        }
+
+        #grayscale img {
+            filter: grayscale();
+        }
+    </style>
+</head>
+<body>
+    <input type="range" class="slider" oninput="checkGray(this)">
+    <div id="grayscale">
+        <img src="image.webp" alt="" width="550">
+    </div>
+    <img src="image.webp" alt="" width="550">
+    <script>
+        function checkGray(el) {
+            document.getElementById("grayscale").style.height = (el.value/100 * 400) + 'px'
+        };
+    </script>
+</body>
+</html>
